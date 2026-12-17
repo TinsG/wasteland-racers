@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Wasteland Racers</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
   html, body { margin: 0; height: 100%; background: #0a0b0d; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
   #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -11,6 +12,7 @@
   #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; pointer-events: none; }
   #loading h1 { font-style: italic; font-weight: 900; letter-spacing: 2px; margin: 0 0 6px; font-size: 44px; }
   #loading h1 span { color: #ff6109; }
+  #logo { width: min(520px, 80vw); margin-bottom: 14px; }
   #loading p { margin: 0 0 22px; color: #9aa0a8; font-size: 13px; letter-spacing: 3px; }
   #track { width: min(420px, 70vw); height: 10px; background: #23262b; transform: skewX(-20deg); }
   #bar { width: 0%; height: 100%; background: #ff6109; transition: width .2s; }
@@ -19,7 +21,7 @@
 </head>
 <body>
 <div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
-<div id="loading"><h1>WASTELAND <span>RACERS</span></h1><p>STARTING THE ENGINES</p><div id="track"><div id="bar"></div></div><div id="problem"></div></div>
+<div id="loading"><img id="logo" src="logo.png" alt="Wasteland Racers" onerror="this.style.display='none';document.getElementById('name').style.display='block'"><h1 id="name" style="display:none">WASTELAND <span>RACERS</span></h1><p id="what">STARTING THE ENGINES</p><div id="track"><div id="bar"></div></div><div id="problem"></div></div>
 <script>
   var canvas = document.getElementById('unity-canvas');
   function fit() {
@@ -37,12 +39,12 @@
     companyName: 'DefaultCompany',
     productName: 'Wasteland Racers',
     productVersion: '0.1.0',
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    devicePixelRatio: 1
   };
   var script = document.createElement('script');
   script.src = 'Build/Web.loader.js';
   script.onload = function () {
-    createUnityInstance(canvas, config, function (p) { document.getElementById('bar').style.width = Math.round(p * 100) + '%'; })
+    createUnityInstance(canvas, config, function (p) { document.getElementById('bar').style.width = Math.round(p * 100) + '%'; document.getElementById('what').textContent = p < 0.9 ? 'DOWNLOADING  ' + Math.round(p / 0.9 * 100) + '%' : 'STARTING THE ENGINES'; })
       .then(function () { document.getElementById('loading').style.display = 'none'; canvas.focus(); })
       .catch(function (e) { document.getElementById('problem').textContent = 'The game could not start: ' + e; });
   };
