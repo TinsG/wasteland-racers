@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Wasteland Racers</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0b0d; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #unity-canvas { background: #0a0b0d; outline: none; }
+  #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; pointer-events: none; }
+  #loading h1 { font-style: italic; font-weight: 900; letter-spacing: 2px; margin: 0 0 6px; font-size: 44px; }
+  #loading h1 span { color: #ff6109; }
+  #loading p { margin: 0 0 22px; color: #9aa0a8; font-size: 13px; letter-spacing: 3px; }
+  #track { width: min(420px, 70vw); height: 10px; background: #23262b; transform: skewX(-20deg); }
+  #bar { width: 0%; height: 100%; background: #ff6109; transition: width .2s; }
+  #problem { margin-top: 18px; color: #ff8f7a; font-size: 14px; max-width: 80vw; text-align: center; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="loading"><h1>WASTELAND <span>RACERS</span></h1><p>STARTING THE ENGINES</p><div id="track"><div id="bar"></div></div><div id="problem"></div></div>
+<script>
+  var canvas = document.getElementById('unity-canvas');
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight, wide = 16 / 9;
+    var cw = Math.min(w, h * wide), ch = cw / wide;
+    if (w / h < 1.3) { cw = w; ch = h; }           // tall screens (phones held upright): use all of it
+    canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+  }
+  window.addEventListener('resize', fit); fit();
+  var config = {
+    dataUrl: 'Build/Web.data.unityweb',
+    frameworkUrl: 'Build/Web.framework.js.unityweb',
+    codeUrl: 'Build/Web.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: 'DefaultCompany',
+    productName: 'Wasteland Racers',
+    productVersion: '0.1.0',
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+  };
+  var script = document.createElement('script');
+  script.src = 'Build/Web.loader.js';
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) { document.getElementById('bar').style.width = Math.round(p * 100) + '%'; })
+      .then(function () { document.getElementById('loading').style.display = 'none'; canvas.focus(); })
+      .catch(function (e) { document.getElementById('problem').textContent = 'The game could not start: ' + e; });
+  };
+  script.onerror = function () { document.getElementById('problem').textContent = 'The game files could not be loaded.'; };
+  document.body.appendChild(script);
+</script>
+</body>
+</html>
