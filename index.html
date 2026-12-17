@@ -27,7 +27,6 @@
   function fit() {
     var w = window.innerWidth, h = window.innerHeight, wide = 16 / 9;
     var cw = Math.min(w, h * wide), ch = cw / wide;
-    if (w / h < 1.3) { cw = w; ch = h; }           // tall screens (phones held upright): use all of it
     canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
   }
   window.addEventListener('resize', fit); fit();
@@ -36,7 +35,7 @@
     frameworkUrl: 'Build/Web.framework.js.unityweb',
     codeUrl: 'Build/Web.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets',
-    companyName: 'DefaultCompany',
+    companyName: 'TinsG',
     productName: 'Wasteland Racers',
     productVersion: '0.1.0',
     devicePixelRatio: 1
